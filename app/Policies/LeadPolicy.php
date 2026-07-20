@@ -24,7 +24,11 @@ class LeadPolicy
 
     public function update(User $user, Lead $lead): bool
     {
-        return $user->role === 'admin' || $user->role === 'sales';
+        if ($user->role === 'admin') {
+            return true;
+        }
+
+        return $user->role === 'sales' && $lead->assigned_to === $user->id;
     }
 
     public function delete(User $user, Lead $lead): bool

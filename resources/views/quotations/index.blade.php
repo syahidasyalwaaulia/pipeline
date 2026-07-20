@@ -88,9 +88,11 @@
                                             <a href="{{ route('quotations.show', $quotation) }}" class="btn btn-ghost">
                                                 {{ __('View') }}
                                             </a>
-                                            <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-ghost">
-                                                {{ __('Edit') }}
-                                            </a>
+                                            @can('update', $quotation)
+                                                <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-ghost">
+                                                    {{ __('Edit') }}
+                                                </a>
+                                            @endcan
                                             @can('delete', $quotation)
                                                 <form class="inline" method="POST" action="{{ route('quotations.destroy', $quotation) }}" onsubmit="return confirm('Hapus quotation ini? Tindakan ini tidak dapat dibatalkan.')">
                                                     @csrf
@@ -126,7 +128,9 @@
                                 </div>
                                 <div class="mt-3 flex items-center gap-2">
                                     <a href="{{ route('quotations.show', $quotation) }}" class="btn btn-outline">{{ __('View') }}</a>
-                                    <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-ghost">{{ __('Edit') }}</a>
+                                    @can('update', $quotation)
+                                        <a href="{{ route('quotations.edit', $quotation) }}" class="btn btn-ghost">{{ __('Edit') }}</a>
+                                    @endcan
                                     @can('delete', $quotation)
                                         <form class="inline" method="POST" action="{{ route('quotations.destroy', $quotation) }}" onsubmit="return confirm('Hapus quotation ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf

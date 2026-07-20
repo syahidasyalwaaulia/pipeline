@@ -114,9 +114,11 @@
                                             <a href="{{ route('leads.show', $lead) }}" class="btn btn-ghost">
                                                 {{ __('View') }}
                                             </a>
-                                            <a href="{{ route('leads.edit', $lead) }}" class="btn btn-ghost">
-                                                {{ __('Edit') }}
-                                            </a>
+                                            @can('update', $lead)
+                                                <a href="{{ route('leads.edit', $lead) }}" class="btn btn-ghost">
+                                                    {{ __('Edit') }}
+                                                </a>
+                                            @endcan
                                             @can('delete', $lead)
                                             <form class="inline" method="POST" action="{{ route('leads.destroy', $lead) }}" onsubmit="return confirm('Hapus lead ini? Tindakan ini tidak dapat dibatalkan.')">
                                                     @csrf
@@ -151,7 +153,9 @@
                                 </div>
                                 <div class="mt-3 flex items-center gap-2">
                                     <a href="{{ route('leads.show', $lead) }}" class="btn btn-outline">{{ __('View') }}</a>
-                                    <a href="{{ route('leads.edit', $lead) }}" class="btn btn-ghost">{{ __('Edit') }}</a>
+                                    @can('update', $lead)
+                                        <a href="{{ route('leads.edit', $lead) }}" class="btn btn-ghost">{{ __('Edit') }}</a>
+                                    @endcan
                                     @can('delete', $lead)
                                         <form class="inline" method="POST" action="{{ route('leads.destroy', $lead) }}" onsubmit="return confirm('Hapus lead ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf

@@ -24,7 +24,11 @@ class QuotationPolicy
 
     public function update(User $user, Quotation $quotation): bool
     {
-        return $user->role === 'admin' || $user->role === 'sales';
+        if ($user->role === 'admin') {
+            return true;
+        }
+
+        return $user->role === 'sales' && $quotation->created_by === $user->id;
     }
 
     public function delete(User $user, Quotation $quotation): bool

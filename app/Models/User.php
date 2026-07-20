@@ -66,4 +66,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(ActivityLog::class);
     }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isSales(): bool
+    {
+        return $this->role === 'sales';
+    }
 }
