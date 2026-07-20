@@ -38,8 +38,8 @@
                         </div>
 
                         <div>
-                            <x-input-label for="discount" :value="__('Discount (Nominal Rupiah)')" />
-                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" :value="old('discount', $item->discount)" />
+                            <x-input-label for="discount" :value="__('Discount (%)')" />
+                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" min="0" max="100" :value="old('discount', $item->discount)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
 

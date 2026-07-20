@@ -68,11 +68,18 @@ class Quotation extends Model
 
     public function recalculateTotals(): void
     {
-        $items = $this->items()->get(['total', 'discount']);
-        $discountTotal = $items->sum('discount');
-        $subtotal = $items->sum(function (QuotationItem $item): float {
-            return $item->total + $item->discount;
+        $items = $this->items()->get(['total', 'discount', 'qty', 'unit_price']);
+        
+        $discountTotal = $items->sum(function (QuotationItem $item): float {
+            // Calculate discount nominal from percentage
+            $gross = $item->qty * $item->unit_price;
+            return ($item->discount / 100) * $gross;
         });
+        
+        $subtotal = $items->sum(function (QuotationItem $item): float {
+            return $item->qty * $item->unit_price;
+        });
+        
         $taxTotal = $this->tax_total ?? 0;
         $grandTotal = max(0, $subtotal - $discountTotal + $taxTotal);
 

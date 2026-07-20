@@ -109,8 +109,8 @@
                             <x-input-error :messages="$errors->get('unit_price')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="discount" :value="__('Discount (Nominal Rupiah)')" />
-                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" :value="old('discount', 0)" />
+                            <x-input-label for="discount" :value="__('Discount (%)')" />
+                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" min="0" max="100" :value="old('discount', 0)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
                         <div class="md:col-span-6 flex justify-end">
@@ -140,7 +140,11 @@
                                         <td>{{ $item->description }}</td>
                                         <td>{{ $item->qty }}</td>
                                         <td>{{ 'Rp '.number_format($item->unit_price, 0, ',', '.') }}</td>
-                                        <td>{{ 'Rp '.number_format($item->discount, 0, ',', '.') }}</td>
+                                        <td>
+                                            {{ number_format($item->discount, 2, ',', '.') }}%
+                                            <br>
+                                            <span class="text-xs text-slate-500">(Rp {{ number_format($item->discount_nominal, 0, ',', '.') }})</span>
+                                        </td>
                                         <td>{{ 'Rp '.number_format($item->total, 0, ',', '.') }}</td>
                                         <td class="text-right space-x-2">
                                             <a href="{{ route('quotations.items.edit', [$quotation, $item]) }}" class="btn btn-outline">

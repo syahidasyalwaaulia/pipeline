@@ -21,4 +21,11 @@ class QuotationItem extends Model
     {
         return $this->belongsTo(Quotation::class);
     }
+
+    // Accessor to get discount as nominal (Rp)
+    public function getDiscountNominalAttribute(): float
+    {
+        $gross = $this->qty * $this->unit_price;
+        return ($this->discount / 100) * $gross;
+    }
 }

@@ -384,27 +384,31 @@ class QuotationController extends Controller
             'description' => ['nullable', 'string'],
             'qty' => ['required', 'integer', 'min:1'],
             'unit_price' => ['required', 'numeric', 'min:0'],
-            'discount' => ['nullable', 'numeric', 'min:0'],
+            'discount' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
     }
 
-    private function calculateItemTotal(int $qty, float $unitPrice, float $discount): float
+    private function calculateItemTotal(int $qty, float $unitPrice, float $discountPercent): float
     {
         $gross = $qty * $unitPrice;
+        $discountNominal = ($discountPercent / 100) * $gross;
 
-        return $gross - $discount;
+        return $gross - $discountNominal;
     }
 
-    private function sanitizeDiscount(int $qty, float $unitPrice, ?float $discount): float
+    private function sanitizeDiscount(int $qty, float $unitPrice, ?float $discountPercent): float
     {
-        $discount = $discount ?? 0;
+        $discountPercent = $discountPercent ?? 0;
+        
+        // Make sure discount is between 0 and 100
+        return max(0, min(100, $discountPercent));
+    }
+
+    // Helper function to calculate discount nominal for an item
+    private function calculateDiscountNominal(int $qty, float $unitPrice, float $discountPercent): float
+    {
         $gross = $qty * $unitPrice;
-
-        if ($discount > $gross) {
-            return $gross;
-        }
-
-        return $discount;
+        return ($discountPercent / 100) * $gross;
     }
 
     private function generateQuotationNumber(): string

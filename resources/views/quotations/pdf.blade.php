@@ -58,7 +58,7 @@
                             <td>{{ $item->description }}</td>
                             <td>{{ $item->qty }}</td>
                             <td>{{ 'Rp '.number_format($item->unit_price, 0, ',', '.') }}</td>
-                            <td>{{ 'Rp '.number_format($item->discount, 0, ',', '.') }}</td>
+                            <td>{{ number_format($item->discount, 2, ',', '.') }}%<br><small>(Rp {{ number_format(($item->qty * $item->unit_price * $item->discount / 100), 0, ',', '.') }})</small></td>
                             <td>{{ 'Rp '.number_format($item->total, 0, ',', '.') }}</td>
                         </tr>
                     @endforeach
