@@ -7,6 +7,7 @@ use App\Mail\QuotationSent;
 use App\Models\Customer;
 use App\Models\EmailLog;
 use App\Models\Lead;
+use App\Models\Product;
 use App\Models\Quotation;
 use App\Models\QuotationApproval;
 use App\Models\QuotationItem;
@@ -61,6 +62,7 @@ class QuotationController extends Controller
         return view('quotations.create', [
             'customers' => Customer::query()->orderBy('company_name')->get(),
             'leads' => Lead::query()->orderByDesc('created_at')->get(),
+            'products' => Product::query()->where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
@@ -83,7 +85,7 @@ class QuotationController extends Controller
             'payment_term' => $validated['payment_term'],
             'delivery_estimate' => $validated['delivery_estimate'],
             'remarks' => $validated['remarks'],
-            'tax_total' => $validated['tax_total'] ?? 0,
+            'tax_total' => 10,
         ]);
         ActivityLogger::log($request->user(), 'created', 'quotation', $quotation->id, $quotation->only([
             'quotation_number',
@@ -105,6 +107,7 @@ class QuotationController extends Controller
 
         return view('quotations.show', [
             'quotation' => $quotation,
+            'products' => Product::query()->where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
@@ -114,12 +117,13 @@ class QuotationController extends Controller
             'quotation' => $quotation,
             'customers' => Customer::query()->orderBy('company_name')->get(),
             'leads' => Lead::query()->orderByDesc('created_at')->get(),
+            'products' => Product::query()->where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
     public function update(Request $request, Quotation $quotation): RedirectResponse
     {
-        $validated = $this->validateQuotation($request);
+        $validated = $this->validateQuotation($request, $quotation);
         $lead = $this->findLeadForCustomer($validated['lead_id'], $validated['customer_id']);
 
         if ($validated['lead_id'] && ! $lead) {
@@ -133,7 +137,7 @@ class QuotationController extends Controller
             'payment_term' => $validated['payment_term'],
             'delivery_estimate' => $validated['delivery_estimate'],
             'remarks' => $validated['remarks'],
-            'tax_total' => $validated['tax_total'] ?? 0,
+            'tax_total' => 10,
         ]);
         $quotation->recalculateTotals();
         ActivityLogger::log($request->user(), 'updated', 'quotation', $quotation->id, $quotation->only([
@@ -171,10 +175,13 @@ class QuotationController extends Controller
 
         $discount = $this->sanitizeDiscount($validated['qty'], $validated['unit_price'], $validated['discount']);
         $total = $this->calculateItemTotal($validated['qty'], $validated['unit_price'], $discount);
+        
+        $product = Product::findOrFail($validated['product_id']);
 
         QuotationItem::create([
             'quotation_id' => $quotation->id,
-            'product_name' => $validated['product_name'],
+            'product_id' => $product->id,
+            'product_name' => $product->name,
             'description' => $validated['description'],
             'qty' => $validated['qty'],
             'unit_price' => $validated['unit_price'],
@@ -195,6 +202,7 @@ class QuotationController extends Controller
         return view('quotations.items.edit', [
             'quotation' => $quotation,
             'item' => $item,
+            'products' => Product::query()->where('status', 'active')->orderBy('name')->get(),
         ]);
     }
 
@@ -207,9 +215,12 @@ class QuotationController extends Controller
 
         $discount = $this->sanitizeDiscount($validated['qty'], $validated['unit_price'], $validated['discount']);
         $total = $this->calculateItemTotal($validated['qty'], $validated['unit_price'], $discount);
+        
+        $product = Product::findOrFail($validated['product_id']);
 
         $item->update([
-            'product_name' => $validated['product_name'],
+            'product_id' => $product->id,
+            'product_name' => $product->name,
             'description' => $validated['description'],
             'qty' => $validated['qty'],
             'unit_price' => $validated['unit_price'],
@@ -364,27 +375,28 @@ class QuotationController extends Controller
         return $pdf->download('quotation-'.$quotation->quotation_number.'.pdf');
     }
 
-    private function validateQuotation(Request $request): array
+    private function validateQuotation(Request $request, ?Quotation $quotation = null): array
     {
+        $minDate = $quotation ? $quotation->created_at->toDateString() : today()->toDateString();
+        
         return $request->validate([
             'customer_id' => ['required', 'exists:customers,id'],
             'lead_id' => ['nullable', 'exists:leads,id'],
-            'valid_until' => ['required', 'date'],
+            'valid_until' => ['required', 'date', 'after_or_equal:'.$minDate],
             'payment_term' => ['required', 'string', 'max:50'],
             'delivery_estimate' => ['required', 'string', 'max:100'],
             'remarks' => ['nullable', 'string'],
-            'tax_total' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
     }
 
     private function validateItem(Request $request): array
     {
         return $request->validate([
-            'product_name' => ['required', 'string', 'max:150'],
+            'product_id' => ['required', 'exists:products,id'],
             'description' => ['nullable', 'string'],
             'qty' => ['required', 'integer', 'min:1'],
             'unit_price' => ['required', 'numeric', 'min:0'],
-            'discount' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'discount' => ['nullable', 'numeric', 'min:1', 'max:100'],
         ]);
     }
 
@@ -398,10 +410,10 @@ class QuotationController extends Controller
 
     private function sanitizeDiscount(int $qty, float $unitPrice, ?float $discountPercent): float
     {
-        $discountPercent = $discountPercent ?? 0;
+        $discountPercent = $discountPercent ?? 1;
         
-        // Make sure discount is between 0 and 100
-        return max(0, min(100, $discountPercent));
+        // Make sure discount is between 1 and 100
+        return max(1, min(100, $discountPercent));
     }
 
     // Helper function to calculate discount nominal for an item

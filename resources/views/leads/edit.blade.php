@@ -54,7 +54,7 @@
                         </div>
 
                         <div id="closing-reason-section" style="display: {{ old('stage', $lead->stage) === 'lost' ? 'block' : 'none' }};">
-                            <x-input-label for="closing_reason" :value="__('Closing Reason (Lost only)')" />
+                            <x-input-label for="closing_reason" :value="__('Lost Reason')" />
                             <textarea id="closing_reason" name="closing_reason" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="3">{{ old('closing_reason', $lead->closing_reason) }}</textarea>
                             <x-input-error :messages="$errors->get('closing_reason')" class="mt-2" />
                         </div>

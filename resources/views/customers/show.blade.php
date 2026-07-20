@@ -51,10 +51,7 @@
                             <dt class="text-xs uppercase tracking-wide text-slate-500">{{ __('Address') }}</dt>
                             <dd class="text-base font-semibold text-slate-800 whitespace-pre-line">{{ $customer->address }}</dd>
                         </div>
-                        <div class="sm:col-span-2">
-                            <dt class="text-xs uppercase tracking-wide text-slate-500">{{ __('Notes') }}</dt>
-                            <dd class="text-base font-semibold text-slate-800 whitespace-pre-line">{{ $customer->notes ?? '-' }}</dd>
-                        </div>
+
                     </dl>
                 </div>
             </div>

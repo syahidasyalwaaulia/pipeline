@@ -89,9 +89,16 @@
                     <form method="POST" action="{{ route('quotations.items.store', $quotation) }}" class="grid gap-4 md:grid-cols-6">
                         @csrf
                         <div class="sm:col-span-2">
-                            <x-input-label for="product_name" :value="__('Product Name')" />
-                            <x-text-input id="product_name" name="product_name" class="block mt-1 w-full" type="text" :value="old('product_name')" required />
-                            <x-input-error :messages="$errors->get('product_name')" class="mt-2" />
+                            <x-input-label for="product_id" :value="__('Product')" />
+                            <select id="product_id" name="product_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                                <option value="">-- Select Product --</option>
+                                @foreach ($products as $product)
+                                    <option value="{{ $product->id }}" {{ old('product_id') == $product->id ? 'selected' : '' }}>
+                                        {{ $product->name }} ({{ $product->category }})
+                                    </option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('product_id')" class="mt-2" />
                         </div>
                         <div class="sm:col-span-2">
                             <x-input-label for="description" :value="__('Description')" />
@@ -110,7 +117,7 @@
                         </div>
                         <div>
                             <x-input-label for="discount" :value="__('Discount (%)')" />
-                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" min="0" max="100" :value="old('discount', 0)" />
+                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="1" min="1" max="100" :value="old('discount', 1)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
                         <div class="md:col-span-6 flex justify-end">
@@ -141,7 +148,7 @@
                                         <td>{{ $item->qty }}</td>
                                         <td>{{ 'Rp '.number_format($item->unit_price, 0, ',', '.') }}</td>
                                         <td>
-                                            {{ number_format($item->discount, 2, ',', '.') }}%
+                                            {{ $item->discount_formatted }}
                                             <br>
                                             <span class="text-xs text-slate-500">(Rp {{ number_format($item->discount_nominal, 0, ',', '.') }})</span>
                                         </td>
@@ -185,7 +192,7 @@
                             <div class="flex justify-between">
                                 <span>Tax</span>
                                 <span>
-                                    {{ number_format($quotation->tax_total, 2, ',', '.') }}%
+                                    {{ $quotation->tax_formatted }}
                                     <br>
                                     <span class="text-xs text-slate-500">(Rp {{ number_format($quotation->tax_nominal, 0, ',', '.') }})</span>
                                 </span>

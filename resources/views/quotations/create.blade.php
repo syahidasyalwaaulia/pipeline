@@ -54,11 +54,7 @@
                             <x-input-error :messages="$errors->get('delivery_estimate')" class="mt-2" />
                         </div>
 
-                        <div>
-                            <x-input-label for="tax_total" :value="__('Tax (%)')" />
-                            <x-text-input id="tax_total" name="tax_total" class="block mt-1 w-full" type="number" step="0.01" min="0" max="100" :value="old('tax_total', 0)" />
-                            <x-input-error :messages="$errors->get('tax_total')" class="mt-2" />
-                        </div>
+
 
                         <div>
                             <x-input-label for="remarks" :value="__('Remarks')" />

@@ -85,7 +85,7 @@ class DashboardController extends Controller
             'leads_won' => ($leadStageStats->get('won')->total ?? 0),
             'leads_total' => ($leadStageStats->sum('total') ?? 0),
             'quotations_accepted' => ($quotationStatusStats->get('accepted')->total ?? 0),
-            'quotations_sent' => ($quotationStatusStats->get('sent')->total ?? 0),
+            'quotations_total' => ($quotationStatusStats->sum('total') ?? 0),
         ];
 
         return view('dashboard', [

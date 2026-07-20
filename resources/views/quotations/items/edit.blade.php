@@ -14,9 +14,16 @@
                         @method('PUT')
 
                         <div>
-                            <x-input-label for="product_name" :value="__('Product Name')" />
-                            <x-text-input id="product_name" name="product_name" class="block mt-1 w-full" type="text" :value="old('product_name', $item->product_name)" required />
-                            <x-input-error :messages="$errors->get('product_name')" class="mt-2" />
+                            <x-input-label for="product_id" :value="__('Product')" />
+                            <select id="product_id" name="product_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:border-indigo-500 focus:ring-indigo-500" required>
+                                <option value="">-- Select Product --</option>
+                                @foreach ($products as $product)
+                                    <option value="{{ $product->id }}" {{ old('product_id', $item->product_id) == $product->id ? 'selected' : '' }}>
+                                        {{ $product->name }} ({{ $product->category }})
+                                    </option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('product_id')" class="mt-2" />
                         </div>
 
                         <div>
@@ -39,7 +46,7 @@
 
                         <div>
                             <x-input-label for="discount" :value="__('Discount (%)')" />
-                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" min="0" max="100" :value="old('discount', $item->discount)" />
+                            <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="1" min="1" max="100" :value="old('discount', $item->discount)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
 

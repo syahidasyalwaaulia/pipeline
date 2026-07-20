@@ -52,7 +52,6 @@ class CustomerController extends Controller
             'phone' => ['required', 'string', 'max:50'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:150', 'unique:customers,email'],
             'address' => ['required', 'string'],
-            'notes' => ['nullable', 'string'],
         ]);
 
         $customer = Customer::create($validated);
@@ -90,7 +89,6 @@ class CustomerController extends Controller
             'phone' => ['required', 'string', 'max:50'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:150', 'unique:customers,email,'.$customer->id],
             'address' => ['required', 'string'],
-            'notes' => ['nullable', 'string'],
         ]);
 
         $customer->update($validated);
@@ -129,7 +127,7 @@ class CustomerController extends Controller
 
         $callback = function () {
             $handle = fopen('php://output', 'w');
-            fputcsv($handle, ['company_name', 'pic_name', 'phone', 'email', 'address', 'notes']);
+            fputcsv($handle, ['company_name', 'pic_name', 'phone', 'email', 'address']);
 
             Customer::query()->orderBy('company_name')->chunk(200, function ($chunk) use ($handle): void {
                 foreach ($chunk as $c) {
@@ -139,7 +137,6 @@ class CustomerController extends Controller
                         $c->phone,
                         $c->email,
                         $c->address,
-                        $c->notes,
                     ]);
                 }
             });
@@ -190,7 +187,6 @@ class CustomerController extends Controller
             'phone' => $map['phone'] ?? '',
             'email' => $map['email'] ?? '',
             'address' => $map['address'] ?? '',
-            'notes' => $map['notes'] ?? null,
         ];
     }
 }

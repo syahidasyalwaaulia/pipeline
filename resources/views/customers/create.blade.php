@@ -42,11 +42,7 @@
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
 
-                        <div>
-                            <x-input-label for="notes" :value="__('Notes')" />
-                            <textarea id="notes" name="notes" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="3">{{ old('notes') }}</textarea>
-                            <x-input-error :messages="$errors->get('notes')" class="mt-2" />
-                        </div>
+
 
                         <div class="flex items-center justify-end gap-4">
                             <a href="{{ route('customers.index') }}" class="text-sm font-semibold text-slate-500 hover:text-slate-700">

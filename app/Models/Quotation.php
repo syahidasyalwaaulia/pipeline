@@ -80,7 +80,7 @@ class Quotation extends Model
             return $item->qty * $item->unit_price;
         });
         
-        $taxPercent = $this->tax_total ?? 0;
+        $taxPercent = 10;
         $taxAmount = (($subtotal - $discountTotal) * $taxPercent) / 100;
         $grandTotal = max(0, $subtotal - $discountTotal + $taxAmount);
 
@@ -104,8 +104,14 @@ class Quotation extends Model
             return $item->qty * $item->unit_price;
         });
         
-        $taxPercent = $this->tax_total ?? 0;
+        $taxPercent = 10;
         return (($subtotal - $discountTotal) * $taxPercent) / 100;
+    }
+
+    // Accessor to get tax percentage formatted without decimals
+    public function getTaxFormattedAttribute(): string
+    {
+        return '10%';
     }
 
     public function getActivitySubjectName(): string

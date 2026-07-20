@@ -5,7 +5,7 @@
                 <h2 class="font-semibold text-2xl text-slate-800 leading-tight">
                     {{ __('Pipeline') }}
                 </h2>
-                <p class="text-sm text-slate-500">Pantau progres lead di setiap tahap.</p>
+                <p class="text-sm text-slate-500">Monitor lead progress at each stage.</p>
             </div>
             <a href="{{ route('leads.index') }}" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-slate-900 text-sm font-semibold text-white shadow-sm hover:bg-slate-800">
                 {{ __('Back to Leads') }}
@@ -15,28 +15,29 @@
 
     <div class="py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div class="card">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="text-center">
-                        <div class="text-2xl font-bold text-indigo-600">
-                            {{ $leadsByStage->flatten()->count() }}
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="card">
+                    <div class="p-4">
+                        <div class="text-sm font-semibold text-slate-600 mb-1">Total Leads</div>
+                        <div class="text-3xl font-bold text-indigo-600">
+                            {{ $totalLeads }}
                         </div>
-                        <div class="text-sm text-slate-600">Total Peluang Penjualan</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-2xl font-bold text-green-600">
-                            @php
-                                $grandTotal = array_sum($totalsByStage);
-                                echo $grandTotal > 0 ? 'Rp ' . number_format($grandTotal, 0, ',', '.') : '-';
-                            @endphp
+                </div>
+                <div class="card">
+                    <div class="p-4">
+                        <div class="text-sm font-semibold text-slate-600 mb-1">Active Pipeline Value</div>
+                        <div class="text-3xl font-bold text-green-600">
+                            {{ $activePipelineValue > 0 ? 'Rp ' . number_format($activePipelineValue, 0, ',', '.') : '-' }}
                         </div>
-                        <div class="text-sm text-slate-600">Total Nilai Pipeline</div>
                     </div>
-                    <div class="text-center">
-                        <div class="text-2xl font-bold text-amber-600">
-                            {{ $leadsByStage->get('won', collect())->count() }}
+                </div>
+                <div class="card">
+                    <div class="p-4">
+                        <div class="text-sm font-semibold text-slate-600 mb-1">Won Leads</div>
+                        <div class="text-3xl font-bold text-amber-600">
+                            {{ $wonLeads }}
                         </div>
-                        <div class="text-sm text-slate-600">Peluang Ter-Won</div>
                     </div>
                 </div>
             </div>
@@ -65,10 +66,18 @@
                         </div>
                         <div class="p-4 space-y-4">
                             @forelse ($leadsByStage->get($stage, collect()) as $lead)
-                                <div class="border border-slate-200 rounded-xl p-3 space-y-2 bg-white/80">
-                                    <div class="text-sm font-semibold text-slate-800">{{ $lead->customer?->company_name }}</div>
-                                    <div class="text-xs text-slate-500">{{ $lead->assignee?->name }}</div>
-                                    <div class="text-xs text-slate-600 font-medium">{{ $lead->formatted_potential_value }}</div>
+                                <div class="border border-slate-200 rounded-xl p-4 space-y-3 bg-white/80">
+                                    <div class="space-y-1">
+                                        <div class="text-sm font-semibold text-slate-800">{{ $lead->customer?->company_name }}</div>
+                                        <div class="text-xs text-slate-500 flex items-center gap-1">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                            {{ $lead->assignee?->name }}
+                                        </div>
+                                        <div class="text-xs text-slate-600 font-medium flex items-center gap-1">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                            {{ $lead->formatted_potential_value }}
+                                        </div>
+                                    </div>
                                     <form method="POST" action="{{ route('leads.stage', $lead) }}" class="space-y-2">
                                         @csrf
                                         @method('PATCH')
@@ -78,15 +87,17 @@
                                             @endforeach
                                         </select>
                                         <div class="closing-reason-section" data-lead-id="{{ $lead->id }}" style="display: {{ $lead->stage === 'lost' ? 'block' : 'none' }};">
-                                            <textarea name="closing_reason" class="block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs" placeholder="Closing reason (Lost only)" rows="3">{{ $lead->closing_reason ?? '' }}</textarea>
+                                            <textarea name="closing_reason" class="block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs" placeholder="Lost Reason" rows="2">{{ $lead->closing_reason ?? '' }}</textarea>
                                         </div>
-                                        <button type="submit" class="w-full text-xs text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg py-1.5">
-                                            {{ __('Update') }}
-                                        </button>
+                                        <div class="flex items-center gap-2">
+                                            <button type="submit" class="flex-1 text-xs text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg py-1.5 font-medium">
+                                                {{ __('Update') }}
+                                            </button>
+                                            <a href="{{ route('leads.show', $lead) }}" class="flex-1 text-xs font-medium text-indigo-600 hover:text-indigo-800 text-center py-1.5 border border-indigo-600 rounded-lg">
+                                                {{ __('View') }}
+                                            </a>
+                                        </div>
                                     </form>
-                                    <a href="{{ route('leads.show', $lead) }}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">
-                                        {{ __('View') }}
-                                    </a>
                                 </div>
                             @empty
                                 <div class="empty-state text-xs">{{ __('No leads') }}</div>

@@ -62,10 +62,22 @@ class LeadController extends Controller
             $totalsByStage[$stage] = $stageLeads->sum('potential_value');
         }
 
+        // Calculate summary metrics
+        $totalLeads = $leads->flatten()->count();
+        $wonLeads = $leads->get('won', collect())->count();
+        $activeStages = ['initial_contact', 'needs_analysis', 'budgetary_check', 'quotation_sent', 'negotiation'];
+        $activePipelineValue = 0;
+        foreach ($activeStages as $stage) {
+            $activePipelineValue += $totalsByStage[$stage] ?? 0;
+        }
+
         return view('leads.pipeline', [
             'leadsByStage' => $leads,
             'stageLabels' => Lead::STAGE_LABELS,
             'totalsByStage' => $totalsByStage,
+            'totalLeads' => $totalLeads,
+            'wonLeads' => $wonLeads,
+            'activePipelineValue' => $activePipelineValue,
         ]);
     }
 
@@ -85,7 +97,7 @@ class LeadController extends Controller
         $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Lost Reason is required for Lost stage.'])->withInput();
         }
 
         $lead = Lead::create([
@@ -137,7 +149,7 @@ class LeadController extends Controller
         $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Lost Reason is required for Lost stage.'])->withInput();
         }
 
         $lead->update([
@@ -189,7 +201,7 @@ class LeadController extends Controller
         $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Lost Reason is required for Lost stage.'])->withInput();
         }
 
         $lead->update([
