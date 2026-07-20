@@ -61,4 +61,13 @@ class Lead extends Model
     {
         return 'Lead #'.$this->id;
     }
+
+    public function getFormattedPotentialValueAttribute(): string
+    {
+        if ($this->potential_value === null) {
+            return '-';
+        }
+
+        return 'Rp '.number_format($this->potential_value, 0, ',', '.');
+    }
 }

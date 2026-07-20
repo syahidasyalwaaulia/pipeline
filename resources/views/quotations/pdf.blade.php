@@ -71,7 +71,7 @@
                     <td>{{ 'Rp '.number_format($quotation->subtotal, 0, ',', '.') }}</td>
                 </tr>
                 <tr>
-                    <td>Discount</td>
+                    <td>Discount (Nominal Rupiah)</td>
                     <td>{{ 'Rp '.number_format($quotation->discount_total, 0, ',', '.') }}</td>
                 </tr>
                 <tr>

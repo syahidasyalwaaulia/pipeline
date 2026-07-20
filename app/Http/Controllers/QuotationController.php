@@ -83,6 +83,7 @@ class QuotationController extends Controller
             'payment_term' => $validated['payment_term'],
             'delivery_estimate' => $validated['delivery_estimate'],
             'remarks' => $validated['remarks'],
+            'tax_total' => $validated['tax_total'] ?? 0,
         ]);
         ActivityLogger::log($request->user(), 'created', 'quotation', $quotation->id, $quotation->only([
             'quotation_number',
@@ -132,7 +133,9 @@ class QuotationController extends Controller
             'payment_term' => $validated['payment_term'],
             'delivery_estimate' => $validated['delivery_estimate'],
             'remarks' => $validated['remarks'],
+            'tax_total' => $validated['tax_total'] ?? 0,
         ]);
+        $quotation->recalculateTotals();
         ActivityLogger::log($request->user(), 'updated', 'quotation', $quotation->id, $quotation->only([
             'quotation_number',
             'customer_id',
@@ -370,6 +373,7 @@ class QuotationController extends Controller
             'payment_term' => ['required', 'string', 'max:50'],
             'delivery_estimate' => ['required', 'string', 'max:100'],
             'remarks' => ['nullable', 'string'],
+            'tax_total' => ['nullable', 'numeric', 'min:0'],
         ]);
     }
 

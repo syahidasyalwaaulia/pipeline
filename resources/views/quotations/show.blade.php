@@ -109,7 +109,7 @@
                             <x-input-error :messages="$errors->get('unit_price')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="discount" :value="__('Discount')" />
+                            <x-input-label for="discount" :value="__('Discount (Nominal Rupiah)')" />
                             <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" :value="old('discount', 0)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
@@ -175,7 +175,7 @@
                                 <span>{{ 'Rp '.number_format($quotation->subtotal, 0, ',', '.') }}</span>
                             </div>
                             <div class="flex justify-between">
-                                <span>Discount</span>
+                                <span>Discount (Nominal Rupiah)</span>
                                 <span>{{ 'Rp '.number_format($quotation->discount_total, 0, ',', '.') }}</span>
                             </div>
                             <div class="flex justify-between">

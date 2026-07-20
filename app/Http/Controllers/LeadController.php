@@ -56,9 +56,16 @@ class LeadController extends Controller
             ->get()
             ->groupBy('stage');
 
+        $totalsByStage = [];
+        foreach (Lead::STAGE_LABELS as $stage => $label) {
+            $stageLeads = $leads->get($stage, collect());
+            $totalsByStage[$stage] = $stageLeads->sum('potential_value');
+        }
+
         return view('leads.pipeline', [
             'leadsByStage' => $leads,
             'stageLabels' => Lead::STAGE_LABELS,
+            'totalsByStage' => $totalsByStage,
         ]);
     }
 

@@ -15,6 +15,31 @@
 
     <div class="py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div class="card">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-indigo-600">
+                            {{ $leadsByStage->flatten()->count() }}
+                        </div>
+                        <div class="text-sm text-slate-600">Total Peluang Penjualan</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-600">
+                            @php
+                                $grandTotal = array_sum($totalsByStage);
+                                echo $grandTotal > 0 ? 'Rp ' . number_format($grandTotal, 0, ',', '.') : '-';
+                            @endphp
+                        </div>
+                        <div class="text-sm text-slate-600">Total Nilai Pipeline</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-amber-600">
+                            {{ $leadsByStage->get('won', collect())->count() }}
+                        </div>
+                        <div class="text-sm text-slate-600">Peluang Ter-Won</div>
+                    </div>
+                </div>
+            </div>
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <a href="{{ route('pipeline.export') }}" class="btn btn-secondary w-full sm:w-auto">
                     {{ __('Export Pipeline CSV') }}
@@ -32,13 +57,18 @@
                     <div class="card">
                         <div class="px-4 py-3 border-b border-slate-200/70">
                             <h3 class="font-semibold text-slate-700 text-sm">{{ $label }}</h3>
+                            @php
+                                $total = $totalsByStage[$stage] ?? 0;
+                                $formattedTotal = $total > 0 ? 'Rp ' . number_format($total, 0, ',', '.') : '-';
+                            @endphp
+                            <div class="text-xs text-green-600 font-semibold mt-1">Total: {{ $formattedTotal }}</div>
                         </div>
                         <div class="p-4 space-y-4">
                             @forelse ($leadsByStage->get($stage, collect()) as $lead)
                                 <div class="border border-slate-200 rounded-xl p-3 space-y-2 bg-white/80">
                                     <div class="text-sm font-semibold text-slate-800">{{ $lead->customer?->company_name }}</div>
                                     <div class="text-xs text-slate-500">{{ $lead->assignee?->name }}</div>
-                                    <div class="text-xs text-slate-500">{{ $lead->potential_value ?? '-' }}</div>
+                                    <div class="text-xs text-slate-600 font-medium">{{ $lead->formatted_potential_value }}</div>
                                     <form method="POST" action="{{ route('leads.stage', $lead) }}" class="space-y-2">
                                         @csrf
                                         @method('PATCH')
