@@ -55,12 +55,6 @@
                         </div>
 
                         <div>
-                            <x-input-label for="tax_total" :value="__('Tax (Nominal Rupiah)')" />
-                            <x-text-input id="tax_total" name="tax_total" class="block mt-1 w-full" type="number" step="0.01" :value="old('tax_total', 0)" />
-                            <x-input-error :messages="$errors->get('tax_total')" class="mt-2" />
-                        </div>
-
-                        <div>
                             <x-input-label for="remarks" :value="__('Remarks')" />
                             <textarea id="remarks" name="remarks" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="3">{{ old('remarks') }}</textarea>
                             <x-input-error :messages="$errors->get('remarks')" class="mt-2" />

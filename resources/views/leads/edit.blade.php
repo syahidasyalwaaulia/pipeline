@@ -53,9 +53,9 @@
                             <x-input-error :messages="$errors->get('potential_value')" class="mt-2" />
                         </div>
 
-                        <div id="closing-reason-section" style="display: none;">
-                            <x-input-label for="closing_reason" :value="__('Closing Reason (Won/Lost only)')" />
-                            <textarea id="closing_reason" name="closing_reason" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="2">{{ old('closing_reason', $lead->closing_reason) }}</textarea>
+                        <div id="closing-reason-section" style="display: {{ old('stage', $lead->stage) === 'lost' ? 'block' : 'none' }};">
+                            <x-input-label for="closing_reason" :value="__('Closing Reason (Lost only)')" />
+                            <textarea id="closing_reason" name="closing_reason" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="3">{{ old('closing_reason', $lead->closing_reason) }}</textarea>
                             <x-input-error :messages="$errors->get('closing_reason')" class="mt-2" />
                         </div>
 
@@ -65,7 +65,7 @@
                                 const closingSection = document.getElementById('closing-reason-section');
                                 
                                 function toggleClosingReason() {
-                                    if (stageSelect.value === 'won' || stageSelect.value === 'lost') {
+                                    if (stageSelect.value === 'lost') {
                                         closingSection.style.display = 'block';
                                     } else {
                                         closingSection.style.display = 'none';

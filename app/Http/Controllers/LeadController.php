@@ -75,10 +75,10 @@ class LeadController extends Controller
     {
         $validated = $this->validateLead($request);
 
-        $requiresClosingReason = in_array($validated['stage'], ['won', 'lost'], true);
+        $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Won/Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
         }
 
         $lead = Lead::create([
@@ -127,10 +127,10 @@ class LeadController extends Controller
             return back()->withErrors(['stage' => 'Perpindahan stage harus berurutan.'])->withInput();
         }
 
-        $requiresClosingReason = in_array($validated['stage'], ['won', 'lost'], true);
+        $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Won/Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
         }
 
         $lead->update([
@@ -179,10 +179,10 @@ class LeadController extends Controller
             return back()->withErrors(['stage' => 'Perpindahan stage harus berurutan.'])->withInput();
         }
 
-        $requiresClosingReason = in_array($validated['stage'], ['won', 'lost'], true);
+        $requiresClosingReason = $validated['stage'] === 'lost';
 
         if ($requiresClosingReason && empty($validated['closing_reason'])) {
-            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Won/Lost.'])->withInput();
+            return back()->withErrors(['closing_reason' => 'Closing reason wajib diisi untuk stage Lost.'])->withInput();
         }
 
         $lead->update([
@@ -352,7 +352,7 @@ class LeadController extends Controller
                     continue;
                 }
 
-                $requiresClosingReason = in_array($stage, ['won', 'lost'], true);
+                $requiresClosingReason = $stage === 'lost';
 
                 if ($requiresClosingReason && empty($closingReason)) {
                     continue;
@@ -417,7 +417,7 @@ class LeadController extends Controller
             }
         }
 
-        $requiresClosing = in_array($stage, ['won', 'lost'], true);
+        $requiresClosing = $stage === 'lost';
 
         return [
             'customer_id' => $customerId,

@@ -109,7 +109,7 @@
                             <x-input-error :messages="$errors->get('unit_price')" class="mt-2" />
                         </div>
                         <div>
-                            <x-input-label for="discount" :value="__('Discount (Nominal Rupiah)')" />
+                            <x-input-label for="discount" :value="__('Discount')" />
                             <x-text-input id="discount" name="discount" class="block mt-1 w-full" type="number" step="0.01" :value="old('discount', 0)" />
                             <x-input-error :messages="$errors->get('discount')" class="mt-2" />
                         </div>
@@ -166,22 +166,9 @@
                         </table>
                     </div>
 
-                    <form method="POST" action="{{ route('quotations.update', $quotation) }}" class="grid md:grid-cols-3 gap-4">
-                        @csrf
-                        @method('PUT')
-                        <input type="hidden" name="customer_id" value="{{ $quotation->customer_id }}">
-                        <input type="hidden" name="lead_id" value="{{ $quotation->lead_id }}">
-                        <input type="hidden" name="valid_until" value="{{ $quotation->valid_until?->format('Y-m-d') }}">
-                        <input type="hidden" name="payment_term" value="{{ $quotation->payment_term }}">
-                        <input type="hidden" name="delivery_estimate" value="{{ $quotation->delivery_estimate }}">
-                        <input type="hidden" name="remarks" value="{{ $quotation->remarks }}">
-                        
+                    <div class="grid md:grid-cols-3 gap-4">
                         <div></div>
-                        <div class="space-y-2">
-                            <x-input-label for="tax_total" :value="__('Tax (Nominal Rupiah)')" />
-                            <x-text-input id="tax_total" name="tax_total" class="block w-full" type="number" step="0.01" :value="old('tax_total', $quotation->tax_total)" />
-                            <x-input-error :messages="$errors->get('tax_total')" />
-                        </div>
+                        <div></div>
                         <div class="text-sm text-slate-700 space-y-1">
                             <div class="flex justify-between">
                                 <span>Subtotal</span>
@@ -199,11 +186,8 @@
                                 <span>Grand Total</span>
                                 <span>{{ 'Rp '.number_format($quotation->grand_total, 0, ',', '.') }}</span>
                             </div>
-                            <div class="pt-2">
-                                <x-primary-button type="submit">{{ __('Update Tax & Recalculate') }}</x-primary-button>
-                            </div>
                         </div>
-                    </form>
+                    </div>
 
                     <div class="flex flex-wrap gap-2">
                         <form method="POST" action="{{ route('quotations.send', $quotation) }}">

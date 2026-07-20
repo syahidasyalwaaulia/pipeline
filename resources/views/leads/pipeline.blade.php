@@ -42,12 +42,14 @@
                                     <form method="POST" action="{{ route('leads.stage', $lead) }}" class="space-y-2">
                                         @csrf
                                         @method('PATCH')
-                                        <select name="stage" class="block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs">
+                                        <select name="stage" class="stage-select block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs" data-lead-id="{{ $lead->id }}">
                                             @foreach ($stageLabels as $value => $stageLabel)
                                                 <option value="{{ $value }}" @selected($lead->stage === $value)>{{ $stageLabel }}</option>
                                             @endforeach
                                         </select>
-                                        <input name="closing_reason" class="block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs" placeholder="Closing reason (Lost)" value="{{ $lead->closing_reason ?? '' }}" />
+                                        <div class="closing-reason-section" data-lead-id="{{ $lead->id }}" style="display: {{ $lead->stage === 'lost' ? 'block' : 'none' }};">
+                                            <textarea name="closing_reason" class="block w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-xs" placeholder="Closing reason (Lost only)" rows="3">{{ $lead->closing_reason ?? '' }}</textarea>
+                                        </div>
                                         <button type="submit" class="w-full text-xs text-white bg-indigo-600 hover:bg-indigo-500 rounded-lg py-1.5">
                                             {{ __('Update') }}
                                         </button>
@@ -65,4 +67,26 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const stageSelects = document.querySelectorAll('.stage-select');
+            
+            stageSelects.forEach(function (select) {
+                const leadId = select.getAttribute('data-lead-id');
+                const closingSection = document.querySelector('.closing-reason-section[data-lead-id="' + leadId + '"]');
+                
+                function toggleClosingReason() {
+                    if (select.value === 'lost') {
+                        closingSection.style.display = 'block';
+                    } else {
+                        closingSection.style.display = 'none';
+                    }
+                }
+                
+                toggleClosingReason();
+                select.addEventListener('change', toggleClosingReason);
+            });
+        });
+    </script>
 </x-app-layout>
