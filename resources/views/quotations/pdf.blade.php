@@ -76,7 +76,7 @@
                 </tr>
                 <tr>
                     <td>Tax</td>
-                    <td>{{ 'Rp '.number_format($quotation->tax_total, 0, ',', '.') }}</td>
+                    <td>{{ number_format($quotation->tax_total, 2, ',', '.') }}%<br><small>(Rp {{ number_format((($quotation->subtotal - $quotation->discount_total) * $quotation->tax_total / 100), 0, ',', '.') }})</small></td>
                 </tr>
                 <tr>
                     <td><strong>Grand Total</strong></td>

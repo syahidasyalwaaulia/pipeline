@@ -80,15 +80,32 @@ class Quotation extends Model
             return $item->qty * $item->unit_price;
         });
         
-        $taxTotal = $this->tax_total ?? 0;
-        $grandTotal = max(0, $subtotal - $discountTotal + $taxTotal);
+        $taxPercent = $this->tax_total ?? 0;
+        $taxAmount = (($subtotal - $discountTotal) * $taxPercent) / 100;
+        $grandTotal = max(0, $subtotal - $discountTotal + $taxAmount);
 
         $this->forceFill([
             'subtotal' => $subtotal,
             'discount_total' => $discountTotal,
-            'tax_total' => $taxTotal,
+            'tax_total' => $taxPercent,
             'grand_total' => $grandTotal,
         ])->save();
+    }
+
+    // Accessor to get tax amount as nominal (Rp)
+    public function getTaxNominalAttribute(): float
+    {
+        $items = $this->items()->get(['discount', 'qty', 'unit_price']);
+        $discountTotal = $items->sum(function (QuotationItem $item): float {
+            $gross = $item->qty * $item->unit_price;
+            return ($item->discount / 100) * $gross;
+        });
+        $subtotal = $items->sum(function (QuotationItem $item): float {
+            return $item->qty * $item->unit_price;
+        });
+        
+        $taxPercent = $this->tax_total ?? 0;
+        return (($subtotal - $discountTotal) * $taxPercent) / 100;
     }
 
     public function getActivitySubjectName(): string

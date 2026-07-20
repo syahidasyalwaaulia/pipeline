@@ -184,7 +184,11 @@
                             </div>
                             <div class="flex justify-between">
                                 <span>Tax</span>
-                                <span>{{ 'Rp '.number_format($quotation->tax_total, 0, ',', '.') }}</span>
+                                <span>
+                                    {{ number_format($quotation->tax_total, 2, ',', '.') }}%
+                                    <br>
+                                    <span class="text-xs text-slate-500">(Rp {{ number_format($quotation->tax_nominal, 0, ',', '.') }})</span>
+                                </span>
                             </div>
                             <div class="flex justify-between font-semibold text-slate-900">
                                 <span>Grand Total</span>

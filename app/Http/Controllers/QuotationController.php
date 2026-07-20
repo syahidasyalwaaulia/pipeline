@@ -373,7 +373,7 @@ class QuotationController extends Controller
             'payment_term' => ['required', 'string', 'max:50'],
             'delivery_estimate' => ['required', 'string', 'max:100'],
             'remarks' => ['nullable', 'string'],
-            'tax_total' => ['nullable', 'numeric', 'min:0'],
+            'tax_total' => ['nullable', 'numeric', 'min:0', 'max:100'],
         ]);
     }
 
