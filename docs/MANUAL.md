@@ -1,3 +1,9 @@
+<div style="text-align: center; margin-bottom: 30px;">
+  <img src="../public/images/logo-lfc.png" alt="LFC Logo" width="100" style="border-radius: 50%;">
+  <h1 style="margin-top: 15px; color: #111827;">PT LFC Teknologi Indonesia</h1>
+  <p style="color: #6b7280; margin-top: 5px; font-size: 16px;">Making Solutions Work</p>
+</div>
+
 # Manual Pengguna — Sales Pipeline + Quotation Generator
 
 Dokumen ini adalah panduan lengkap untuk menggunakan aplikasi Sales Pipeline + Quotation Generator. Fokusnya pada alur kerja harian untuk Admin dan Sales.

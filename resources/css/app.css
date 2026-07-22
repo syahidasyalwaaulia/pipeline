@@ -17,6 +17,18 @@
         @apply bg-white border border-slate-200/70 rounded-2xl shadow-sm;
     }
 
+    .form-select {
+        @apply w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500;
+    }
+
+    .form-input {
+        @apply w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500;
+    }
+
+    .form-textarea {
+        @apply w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500;
+    }
+
     .card-body {
         @apply p-5 sm:p-6;
     }

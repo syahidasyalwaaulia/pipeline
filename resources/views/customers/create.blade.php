@@ -38,7 +38,7 @@
 
                         <div>
                             <x-input-label for="address" :value="__('Address')" />
-                            <textarea id="address" name="address" class="block mt-1 w-full rounded-lg border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" rows="3" required>{{ old('address') }}</textarea>
+                            <textarea id="address" name="address" class="form-textarea block mt-1 w-full" rows="3" required>{{ old('address') }}</textarea>
                             <x-input-error :messages="$errors->get('address')" class="mt-2" />
                         </div>
 

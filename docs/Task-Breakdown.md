@@ -1,3 +1,9 @@
+<div style="text-align: center; margin-bottom: 30px;">
+  <img src="../public/images/logo-lfc.png" alt="LFC Logo" width="100" style="border-radius: 50%;">
+  <h1 style="margin-top: 15px; color: #111827;">PT LFC Teknologi Indonesia</h1>
+  <p style="color: #6b7280; margin-top: 5px; font-size: 16px;">Making Solutions Work</p>
+</div>
+
 # Task Breakdown (8–12 Minggu)
 
 Output akhir: Modul Sales Pipeline + Quotation Generator siap produksi, modular, scalable, sesuai README/PRD/ERD/Feature Specification.

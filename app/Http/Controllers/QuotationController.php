@@ -367,12 +367,25 @@ class QuotationController extends Controller
     public function pdf(Quotation $quotation)
     {
         $quotation->load(['customer', 'lead', 'creator', 'items']);
+        $logoPath = $this->getLogoBase64();
 
         $pdf = Pdf::loadView('quotations.pdf', [
             'quotation' => $quotation,
+            'logoPath' => $logoPath,
         ]);
 
         return $pdf->download('quotation-'.$quotation->quotation_number.'.pdf');
+    }
+
+    private function getLogoBase64(): string
+    {
+        $path = public_path('images/logo-lfc.png');
+        if (!file_exists($path)) {
+            return '';
+        }
+        $type = pathinfo($path, PATHINFO_EXTENSION);
+        $data = file_get_contents($path);
+        return 'data:image/' . $type . ';base64,' . base64_encode($data);
     }
 
     private function validateQuotation(Request $request, ?Quotation $quotation = null): array
@@ -475,9 +488,11 @@ class QuotationController extends Controller
     private function sendEmail(Quotation $quotation): bool
     {
         $quotation->loadMissing(['customer', 'items', 'creator']);
+        $logoPath = $this->getLogoBase64();
 
         $pdf = Pdf::loadView('quotations.pdf', [
             'quotation' => $quotation,
+            'logoPath' => $logoPath,
         ]);
 
         if (config('queue.default') !== 'sync') {

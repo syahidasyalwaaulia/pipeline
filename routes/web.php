@@ -23,6 +23,23 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+use App\Http\Controllers\ProductController;
+use App\Mail\TestEmail;
+use Illuminate\Support\Facades\Mail;
+
+Route::get('/test-email', function () {
+    try {
+        Mail::to('jelekkkeh@gmail.com')->send(new TestEmail());
+        return 'Email test berhasil dikirim!';
+    } catch (\Exception $e) {
+        return 'Gagal mengirim email: ' . $e->getMessage();
+    }
+});
+
+Route::middleware(['auth'])->group(function () {
+    Route::resource('products', ProductController::class);
+});
+
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('users', UserController::class)->except(['show']);
 });
